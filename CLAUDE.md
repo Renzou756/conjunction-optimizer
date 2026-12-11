@@ -49,7 +49,8 @@ Also:
 - One branch per PR, from `main`. Small PRs, squash-merged, each leaving `main` working.
 - Every PR description follows the template: Summary · Done when (checklist) · New dependencies · Checks run locally · Real-data tests · Regression check · Decisions made during this PR · Steps for the user after merge.
 - After opening a PR: wait for CI, fix any failure, then **stop and wait for review. Never merge. Never start the next PR until told to.**
-- **Only the user does these:** merging, repo settings (visibility, branch protection, required checks), rewriting history or force-pushing, tags and releases, deleting branches, deploy settings, and deleting anything that holds data. Claude writes the exact steps instead.
+- **Only the user does these:** merging, repo settings (visibility, branch protection, required checks), rewriting history or force-pushing, tags and releases, deleting unmerged branches, deploy settings, and deleting anything that holds data. Claude writes the exact steps instead.
+- **Branch clean-up (the user's choice, 2026-12-10):** once `gh pr view <n>` shows a PR as `MERGED`, Claude deletes its head branch on GitHub and locally, and syncs `main`. The work stays in `main`'s history, and GitHub's "Restore branch" button on the merged PR brings the branch back. Claude never deletes a branch whose PR is open, closed unmerged, or missing.
 - If a PR gets too big, split it (6 → 6a, 6b) and update the plan.
 - Handoff notes are local and never committed (`*handoff*.md` is gitignored).
 
@@ -65,6 +66,7 @@ Also:
 - Phase 0, D1: package name `conjopt` (the user's choice). Rejected: `conjunction_optimizer` (long in every import), `cola` (ambiguous).
 - Phase 0, D2: Python 3.12–3.14; CI tests on 3.12 and 3.14 (the user's choice). Rejected: 3.11–3.13, because current numpy (2.5) and scipy (1.18) require Python ≥ 3.12, so a 3.11 floor would pin older numerical libraries for the lowest-version CI job. All planned libraries (LightGBM, PyTorch, MAPIE, sgp4, Skyfield, CVXPY, FastAPI) publish wheels or pure-Python packages for 3.12–3.14 (PyPI audit, 2026-12-10).
 - Phase 0, D3: build backend `hatchling`, matching the user's other projects (the user's choice). Rejected: `uv_build` (newer, fewer features; no strong reason to differ).
+- Claude deletes head branches of merged PRs (see "Git and PRs") (the user's choice).
 - Phase 0, D4: one initial commit (README stub + `.gitignore`) pushed directly to `main` so PR 1 has a base; everything after goes through PRs (the user's choice).
 
 ## Repository layout (planned)
@@ -104,5 +106,6 @@ PR plan: initial commit on `main` (README stub, `.gitignore`); PR 1 docs only (C
 ## Next steps
 
 1. ~~Phase 0: create the repo; answer D1–D4.~~ Done 2026-12-10 (repo private; `conjopt`, Python 3.12–3.14, `hatchling`, initial commit on `main`).
-2. Phase 0: PR 1 (docs only) open on `docs/planning`, awaiting the user's review and merge.
-3. Phase 0: PR 2 (`setup/skeleton`) after PR 1 is merged and the user says go.
+2. ~~Phase 0: PR 1 (docs only).~~ Merged 2026-12-10.
+3. Phase 0: PR 2 (`setup/skeleton`) open, awaiting the user's review and merge.
+4. After PR 2 merges: write the local Phase 0 handoff note (never committed); then Phase 1 (CI) in a new chat.
