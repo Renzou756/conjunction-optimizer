@@ -98,7 +98,7 @@ See `docs/ci_plan.md`. In short: ruff lint and format, pytest on the lowest and 
 - From Phase 4 on, a byte-identical check reruns the frozen pipeline on development inputs and compares the result with committed reference outputs. Every PR reports the result.
 - Held-out protocol: scoring rules are written and committed before the run; `scripts/heldout_run.py` writes a lock file and refuses a second run.
 
-## Phase 0 – Setup
+## Phase 0 – Setup (done 2026-12-11)
 
 Aim: an empty but working repo, so that Phase 1 can add CI. See `docs/phase0_plan.md`.
 PR plan: initial commit on `main` (README stub, `.gitignore`); PR 1 docs only (CLAUDE.md, docs/); PR 2 Python skeleton (uv project, package, smoke test, README setup command).
@@ -107,5 +107,5 @@ PR plan: initial commit on `main` (README stub, `.gitignore`); PR 1 docs only (C
 
 1. ~~Phase 0: create the repo; answer D1–D4.~~ Done 2026-12-10 (repo private; `conjopt`, Python 3.12–3.14, `hatchling`, initial commit on `main`).
 2. ~~Phase 0: PR 1 (docs only).~~ Merged 2026-12-10.
-3. Phase 0: PR 2 (`setup/skeleton`) open, awaiting the user's review and merge.
-4. After PR 2 merges: write the local Phase 0 handoff note (never committed); then Phase 1 (CI) in a new chat.
+3. ~~Phase 0: PR 2 (`setup/skeleton`).~~ Merged 2026-12-11. **Phase 0 done.**
+4. Phase 1 (CI) in a new chat: spec in `docs/ci_plan.md`. At the end of Phase 1, the user sets branch protection and required checks (Claude writes the steps).
