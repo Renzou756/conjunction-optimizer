@@ -4,6 +4,20 @@ A decision optimizer for satellite collision avoidance. From the series of Conju
 
 **Status: in development.**
 
+## Setup
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12–3.14 (uv installs a suitable Python if none is found).
+
+```bash
+uv sync
+```
+
+Run the tests:
+
+```bash
+uv run pytest
+```
+
 ## Data credit
 
 Contains data from the ESA Kelvins Collision Avoidance Challenge, CC BY 4.0.

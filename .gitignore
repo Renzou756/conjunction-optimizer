@@ -21,9 +21,9 @@ venv/
 .env.*
 
 # --- Data and results (never committed; see CLAUDE.md "Data") ---
-data/
-results/*
-!results/reference/
+/data/
+/results/*
+!/results/reference/
 
 # --- Held-out run lock ---
 *.lock.heldout
