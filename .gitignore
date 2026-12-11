@@ -1,0 +1,45 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# --- Environments and secrets ---
+.venv/
+venv/
+.env
+.env.*
+
+# --- Data and results (never committed; see CLAUDE.md "Data") ---
+data/
+results/*
+!results/reference/
+
+# --- Held-out run lock ---
+*.lock.heldout
+
+# --- Local handoff notes (never committed) ---
+*handoff*.md
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Front end (Phase 8) ---
+node_modules/
+web/dist/
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
