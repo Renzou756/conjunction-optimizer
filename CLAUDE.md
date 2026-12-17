@@ -62,12 +62,23 @@ Also:
 - Replay pass bar: zero missed dangers, plus fewer unnecessary burns or less total Δv than the "burn when latest Pc ≥ 1e-4" policy (the user's choice).
 - Data rules as above (the user's choice).
 - Splits are frozen at the start of Phase 2, before any analysis.
-- Repo `Renzou756/conjunction-optimizer` created **private**; public-vs-private until release is still open (the user decides; only the user changes visibility).
+- Repo `Renzou756/conjunction-optimizer` created private 2026-12-10, made **public** 2026-12-17 at the user's request (the user's choice). The pre-public history audit found no data files and no file over 1 MB.
 - Phase 0, D1: package name `conjopt` (the user's choice). Rejected: `conjunction_optimizer` (long in every import), `cola` (ambiguous).
 - Phase 0, D2: Python 3.12–3.14; CI tests on 3.12 and 3.14 (the user's choice). Rejected: 3.11–3.13, because current numpy (2.5) and scipy (1.18) require Python ≥ 3.12, so a 3.11 floor would pin older numerical libraries for the lowest-version CI job. All planned libraries (LightGBM, PyTorch, MAPIE, sgp4, Skyfield, CVXPY, FastAPI) publish wheels or pure-Python packages for 3.12–3.14 (PyPI audit, 2026-12-10).
 - Phase 0, D3: build backend `hatchling`, matching the user's other projects (the user's choice). Rejected: `uv_build` (newer, fewer features; no strong reason to differ).
 - Claude deletes head branches of merged PRs (see "Git and PRs") (the user's choice).
 - Phase 0, D4: one initial commit (README stub + `.gitignore`) pushed directly to `main` so PR 1 has a base; everything after goes through PRs (the user's choice).
+- Phase 1, P1: the repo is public, so every CI job, including `clean-install` on Linux, macOS and Windows, runs on every PR (the user's choice). Rejected: macOS/Windows only on `main` and weekly (only needed to save minutes on a private repo).
+- Phase 1, P2: pre-commit hooks are installed on the user's machine (`uv run pre-commit install`) (the user's choice).
+- Phase 1, P3: new dev dependency `pytest-socket`, so the network-off test run fails any test that opens a socket (the user's choice). Rejected: a hand-written socket block in `conftest.py` (reinvents it), no isolation (a test could quietly depend on cached real data).
+- Phase 1, P4: the synthetic CDM generator takes its column names from the public Kelvins challenge documentation (names only); Phase 2 adds a test against the real training file's header (the user's choice). Rejected: postponing the generator to Phase 2.
+- Phase 1, P5: GitHub Actions pinned by major tag (`actions/checkout@v7`, `astral-sh/setup-uv@v10`), as in aorta-branch (the user's choice). Rejected for now: commit-hash pinning; worth revisiting at Release.
+- Phase 3, visuals (the user's choice, 2026-12-17):
+  - V1: four figures: (1) 3D anatomy of an encounter on a synthetic case: both objects, their uncertainty ellipsoids and the encounter plane; (2) the 2D b-plane view: combined covariance as 1σ/2σ/3σ rings, miss point, hard-body circle, Pc; (3) a GIF of one development event's ellipse shrinking CDM by CDM, beside its Pc-over-time against 1e-4; (4) the reproduction scatter, our Pc against the CDM's own risk, with unmatched events highlighted.
+  - V2: static matplotlib versions for the paper; the 3D figure also in Plotly, shown interactively in the notebook and saved as a standalone `.html` with `write_html` for the blog and README (GitHub doesn't render Plotly output inside notebooks). Not an aorta-style custom dashboard.
+  - V3: no styling checkpoint. Figures must be correct and labelled with their data tier; looks are not a requirement.
+  - Dependencies approved for Phase 3: `matplotlib` (all figures and the GIF) and `plotly` (interactive 3D). No ffmpeg/MP4.
+  - Drawing code lives in the library (plain functions), so the simulator reuses the same geometry.
 
 ## Repository layout (planned)
 
@@ -108,4 +119,9 @@ PR plan: initial commit on `main` (README stub, `.gitignore`); PR 1 docs only (C
 1. ~~Phase 0: create the repo; answer D1–D4.~~ Done 2026-12-10 (repo private; `conjopt`, Python 3.12–3.14, `hatchling`, initial commit on `main`).
 2. ~~Phase 0: PR 1 (docs only).~~ Merged 2026-12-10.
 3. ~~Phase 0: PR 2 (`setup/skeleton`).~~ Merged 2026-12-11. **Phase 0 done.**
-4. Phase 1 (CI) in a new chat: spec in `docs/ci_plan.md`. At the end of Phase 1, the user sets branch protection and required checks (Claude writes the steps).
+4. Phase 1 (CI), started 2026-12-11 in the Phase 0 chat. Spec in `docs/ci_plan.md`. PR plan:
+   - PR 4 `docs/phase1-decisions`: records the Phase 1 and Phase 3 decisions above (docs only)
+   - PR 5 `ci/workflows`: `.github/workflows/ci.yml` (`lint`, `tests` on 3.12 and 3.14, `types` report-only, `lock`, `clean-install` on three OSes with the network off on Linux); adds `pytest-socket`
+   - PR 6 `ci/rules`: `tools/check_rules.py` and its tests, the `rules` job, `.pre-commit-config.yaml`; a demo commit that breaks the rules, then reverted
+   - PR 7 `ci/synthetic`: `tests/synthetic.py` (CDM table generator, head-on case checked against its closed form)
+   - At the end of Phase 1, the user sets branch protection and required checks (Claude writes the steps).
