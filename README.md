@@ -9,10 +9,10 @@ A decision optimizer for satellite collision avoidance. From the series of Conju
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12–3.14 (uv installs a suitable Python if none is found).
 
 ```bash
-uv sync
+uv sync --frozen
 ```
 
-Run the tests:
+`--frozen` installs exactly what `uv.lock` pins. Run the tests:
 
 ```bash
 uv run pytest
