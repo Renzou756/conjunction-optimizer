@@ -34,6 +34,8 @@ Each case returns inputs plus the known answer. Phase 1 only needs the first two
 
 The cost of the macOS runner only matters if the repo is private (macOS minutes count 10× there). If it stays private, run `clean-install` on macOS and Windows only on pushes to `main` and on a weekly schedule.
 
+**Decided (P1, 2026-12-17):** the repo is public, so all jobs, including `clean-install` on all three OSes, run on every PR.
+
 ## `tools/check_rules.py` (standard library only)
 
 Each rule fails with a clear message naming the file and line.
