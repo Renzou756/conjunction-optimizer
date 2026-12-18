@@ -71,7 +71,12 @@ Also:
 - Phase 1, P1: the repo is public, so every CI job, including `clean-install` on Linux, macOS and Windows, runs on every PR (the user's choice). Rejected: macOS/Windows only on `main` and weekly (only needed to save minutes on a private repo).
 - Phase 1, P2: pre-commit hooks are installed on the user's machine (`uv run pre-commit install`) (the user's choice).
 - Phase 1, P3: new dev dependency `pytest-socket`, so the network-off test run fails any test that opens a socket (the user's choice). Rejected: a hand-written socket block in `conftest.py` (reinvents it), no isolation (a test could quietly depend on cached real data).
-- Phase 1, P4: the synthetic CDM generator takes its column names from the public Kelvins challenge documentation (names only); Phase 2 adds a test against the real training file's header (the user's choice). Rejected: postponing the generator to Phase 2.
+- Phase 1, P4 (superseded by S0): the synthetic CDM generator was to take its column names from the public Kelvins challenge documentation, with a Phase 2 header test.
+- Phase 1, PR 7 decisions (the user's choice, 2026-12-17):
+  - S0: the CDM table generator moves to Phase 2, built right after reading the real training file's header (from `train_data.csv` only). PR 7 holds only the head-on case. Rejected: building it now from the documented names (a wrong guess means rework; nothing in Phase 1 uses it).
+  - S2: every synthetic draw uses a fixed seed (`DEFAULT_SEED` in `tests/synthetic.py`). Rejected: a new random draw each run (failures could not be repeated).
+  - S3: the head-on test samples 1,000,000 points and compares the share inside R with Pc = 1 − exp(−R²/2σ²), within 5 standard errors. Rejected: scipy numerical integration (the sampling check stays independent of the Phase 3 Pc code).
+  - S4 (applies in Phase 2): the `risk` floor is a setting, default −30, checked against the real data. Rejected: hard-coding it.
 - Phase 1, P5: GitHub Actions pinned by major tag (`actions/checkout@v7`, `astral-sh/setup-uv@v10`), as in aorta-branch (the user's choice). Rejected for now: commit-hash pinning; worth revisiting at Release.
 - Phase 1, held-out split names are `heldout_official` and `heldout_missions`. `tools/check_rules.py` flags them, and `test_data.csv`, in any code file other than `scripts/heldout_run.py` and `src/conjopt/data/splits.py`. Phase 2 uses these names (or updates the checker in the same PR).
 - Phase 3, visuals (the user's choice, 2026-12-17):
@@ -121,8 +126,8 @@ PR plan: initial commit on `main` (README stub, `.gitignore`); PR 1 docs only (C
 2. ~~Phase 0: PR 1 (docs only).~~ Merged 2026-12-10.
 3. ~~Phase 0: PR 2 (`setup/skeleton`).~~ Merged 2026-12-11. **Phase 0 done.**
 4. Phase 1 (CI), started 2026-12-11 in the Phase 0 chat. Spec in `docs/ci_plan.md`. PR plan:
-   - PR 4 `docs/phase1-decisions`: records the Phase 1 and Phase 3 decisions above (docs only)
-   - PR 5 `ci/workflows`: `.github/workflows/ci.yml` (`lint`, `tests` on 3.12 and 3.14, `types` report-only, `lock`, `clean-install` on three OSes with the network off on Linux); adds `pytest-socket`
-   - PR 6 `ci/rules`: `tools/check_rules.py` and its tests, the `rules` job, `.pre-commit-config.yaml`; a demo commit that breaks the rules, then reverted
-   - PR 7 `ci/synthetic`: `tests/synthetic.py` (CDM table generator, head-on case checked against its closed form)
+   - ~~PR 4 `docs/phase1-decisions`: records the Phase 1 and Phase 3 decisions above (docs only).~~ Merged.
+   - ~~PR 5 `ci/workflows`: `.github/workflows/ci.yml` (`lint`, `tests` on 3.12 and 3.14, `types` report-only, `lock`, `clean-install` on three OSes with the network off on Linux); adds `pytest-socket`.~~ Merged.
+   - ~~PR 6 `ci/rules`: `tools/check_rules.py` and its tests, the `rules` job, `.pre-commit-config.yaml`; a demo commit that breaks the rules, then reverted.~~ Merged 2026-12-18.
+   - PR 7 `ci/synthetic`: `tests/synthetic.py` with the head-on case checked against its closed form (the CDM table generator moved to Phase 2, decision S0)
    - At the end of Phase 1, the user sets branch protection and required checks (Claude writes the steps).

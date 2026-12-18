@@ -10,11 +10,13 @@ CI catches breakage. **It doesn't measure accuracy**, and job names, test names 
 
 ## Synthetic generator (`tests/synthetic.py`), first version in Phase 1
 
-Each case returns inputs plus the known answer. Phase 1 only needs the first two; later phases extend it in their own PRs.
+Each case returns inputs plus the known answer. Phase 1 only needs the head-on case; later phases extend it in their own PRs.
+
+**Decided (S0, 2026-12-17):** the CDM table generator moves to Phase 2. It is built right after the real training file's header is read, so its column names are never guessed (the user's choice). Rejected: building it in Phase 1 from the documented names and checking them in Phase 2 (a wrong guess would mean rework, and nothing in Phase 1 uses the tables).
 
 | Case | Known answer | Used from |
 |---|---|---|
-| CDM table generator: random events with the Kelvins column names and dtypes (only the columns used), a monotone time-to-TCA sequence | Schema, ordering, event grouping | Phase 1 |
+| CDM table generator: random events with the Kelvins column names and dtypes (only the columns used), a monotone time-to-TCA sequence | Schema, ordering, event grouping | Phase 2 (after reading the real header; decision S0) |
 | Head-on encounter, zero miss distance, isotropic 2D covariance σ, hard-body radius R | Pc = 1 − exp(−R² / 2σ²) | Phase 1 (closed form), Phase 3 |
 | Isotropic covariance with miss distance d | Pc from the Rice distribution (Marcum Q) | Phase 3 |
 | CDM sequences with a known covariance-shrink law and a known final Pc | Shrink parameters, final Pc | Phase 4 |
