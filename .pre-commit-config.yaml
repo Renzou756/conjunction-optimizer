@@ -1,0 +1,22 @@
+# Pre-commit hooks (docs/ci_plan.md). Install once with: uv run pre-commit install
+# Hooks call the project's own locked tools through uv, so versions match CI exactly.
+# `uv lock --check` runs only in CI (the `lock` job).
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --frozen ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format
+        language: system
+        types: [python]
+      - id: check-rules
+        name: project rules (tools/check_rules.py)
+        entry: uv run --frozen python tools/check_rules.py
+        language: system
+        pass_filenames: false
+        always_run: true

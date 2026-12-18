@@ -28,6 +28,14 @@ jobs:
       - run: uv run --frozen ruff check .
       - run: uv run --frozen ruff format --check .
 
+  rules:
+    name: rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Standard library only, so the runner's own Python is enough.
+      - run: python3 tools/check_rules.py
+
   lock:
     name: lock
     runs-on: ubuntu-latest
